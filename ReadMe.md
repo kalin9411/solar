@@ -1,3 +1,8 @@
+## Latest PDF
+
+[View / Download PDF](https://github.com/kalin9411/solar/releases/latest/download/Solar_Overview.pdf)
+
+
 Основният формат на файла, който се използва, е .tex (LaTeX файл).
 
 Ето как се осъществява тази замяна и какви са алтернативите:
