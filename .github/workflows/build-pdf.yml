@@ -1,0 +1,33 @@
+name: Build LaTeX PDF
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: Solar_Overview.tex          
+          # latexmk_use_xelatex: true
+          # latexmk_use_lualatex: true
+
+      - name: Create / Update Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest PDF
+          body: Automatically built from the latest commit on main.
+          files: Solar_Overview.pdf              
+          draft: false
+          prerelease: false
