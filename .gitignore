@@ -2,3 +2,8 @@
 **/*.pdf
 *.synctex.gz
 **/*.synctex.gz
+**/*.fls
+**/*.log
+**/*.xdv
+**/*.fdb_latexmk
+**/*.aux
