@@ -1,0 +1,19 @@
+\begin{thebibliography}{5}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{{Draine}(2011)}]{2011piim.book.....D}
+{Draine}, B.~T. 2011, {Physics of the Interstellar and Intergalactic Medium}
+
+\bibitem[{{Geiss} \& {Gloeckler}(2007)}]{2007SSRv..130....5G}
+{Geiss}, J. \& {Gloeckler}, G. 2007, \ssr, 130, 5
+
+\bibitem[{{Padoan} {et~al.}(2016){Padoan}, {Pan}, {Haugb{\o}lle}, \& {Nordlund}}]{2016ApJ...822...11P}
+{Padoan}, P., {Pan}, L., {Haugb{\o}lle}, T., \& {Nordlund}, {\r{A}}. 2016, \apj, 822, 11
+
+\bibitem[{{Shu} {et~al.}(2000){Shu}, {Najita}, {Shang}, \& {Li}}]{2000prpl.conf..789S}
+{Shu}, F.~H., {Najita}, J.~R., {Shang}, H., \& {Li}, Z.-Y. 2000, in Protostars and Planets IV, ed. V.~{Mannings}, A.~P. {Boss}, \& S.~S. {Russell}, 789--814
+
+\bibitem[{{Stahler} \& {Palla}(2004)}]{2004fost.book.....S}
+{Stahler}, S.~W. \& {Palla}, F. 2004, {The Formation of Stars}
+
+\end{thebibliography}

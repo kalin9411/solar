@@ -32,7 +32,7 @@
 \NeedsTeXFormat{LaTeX2e}[1995/06/01]
 \ProvidesClass{aa}
          [\filedate{} v\fileversion{} Class for AA journal]
-\LoadClass[fleqn]{article}
+\LoadClass{article}
 \newif\ifaa@letter
 \DeclareOption{letter}{\aa@lettertrue}
 \newif\ifaa@onlletter
@@ -202,9 +202,8 @@
 \fi
 \RequirePackage{fancyhdr}
 \RequirePackage{cuted}
-\RequirePackage[tbtags,fleqn]{amsmath}
+\RequirePackage[tbtags]{amsmath}
 \RequirePackage{amssymb}
-\setlength{\mathindent}{\z@}
 \ifaa@letter
   \RequirePackage{xcolor}
 \fi

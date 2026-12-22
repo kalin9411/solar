@@ -34,6 +34,10 @@
   {\setsansfont{Liberation Sans}}
 \renewcommand*\andlastname{\unskip\ и }
 \renewcommand*\andtwoname{\unskip\ и }
+
+% math equations with numbering
+\usepackage{amsmath}
+\usepackage[version=4]{mhchem}
                                 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\usepackage[options]{hyperref}
@@ -67,7 +71,7 @@
 % ORCIDs included here will be removed.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-   \author{Галина Георгиева\inst{1}\corrauth{support@nestor-edp.org}        % use \corrauth for the corresponding author
+   \author{Галина Георгиева\inst{1}\email{support@nestor-edp.org}        % use \corrauth for the corresponding author
       %   \and F. Déliat\inst{1}\email{fab@nestor-edp.org}\fnmsep\thanks{NASA fellow (shows the usage of elements in the author field)}
         \and Калин Кирков\inst{1}\email{cat@nestor-edp.org}
         \and Константин Атанасов\inst{1}\email{clem@nestor-edp.org}
@@ -123,11 +127,173 @@ explicit the general conclusions that can be drawn from the paper.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Еволюция на Слънцето}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Колапс на молекулярния облак}
+Причинен от гравитационна нестабилност, вероятно от турболенцията, индицурана от близко избухнала свръхнова \citep{2016ApJ...822...11P}.
+газа колапсира, формирайки ядро което впоследствие акретира матеря от обграждащия я облак. Ъгловият момент от падащия материал подпомага 
+формирането на диск около звездата, докато процеси свързани с биполярното магнитно поле на протозвездата 
+оформя две колимирани струи от изтичащ материал по оста на въртене \citep{2000prpl.conf..789S} - Хербиг-Харо обект.
+\subsection{Акреция върху протослънцето}
+Гравитационната енергия на сферичен облак:
 \begin{equation}
-   L\propto M^{3.5}
+E_g=\frac{3}{5}\frac{GM^2}{R}
+\label{eq:gravitational-energy}
+\end{equation}
+При падането на газовите частици върху протослънцето, се излъчва освободената гравитационна енергия като радиация:
+\begin{equation}
+   L_\mathrm{acc}=\frac{dE_g}{dt}= \frac{GM_*\dot{M}}{R_*}
+   \label{eq:energy}
+\end{equation}
+В акреционния фронт, кинетичната енергия на падащите частици се термализира:
+\begin{equation}
+   \frac{1}{2}\dot{M}v_{ff}^2=\frac{GM_*\dot{M}}{R_*}\ \Rightarrow\  v_{ff}^2=\frac{2GM_*}{R_*}
+   \label{eq:free-fall}
+\end{equation}
+За протозвезда със слънчева маса през главната акреционна фаза радиусът на ядорто е \(R_*\sim 3.5-4R_\odot\) \citep{2004fost.book.....S}
+\(\rightarrow v_\mathrm{ff}\approx 280 \ \mathrm{km \ s^{-1}} \).
+В границата на силна ударна вълна (\(\mathcal{M}_1\gg1\)) за едноатомен идеален газ (\(\gamma=5/3\)), условията на скок на Ранкин–Хюгонио \citep[Ch.~36]{2011piim.book.....D} дават отношение на сгъстяване \(\rho_2/\rho_1 = 4\) и температура непосредствено зад фронта на акреционната ударна вълна:
+\begin{equation}
+   T_\mathrm{shock}=\frac{3}{16}\frac{\mu}{\mathcal{R}}v_{ff}^2=\frac{3}{8}\frac{\mu}{\mathcal{R}}\frac{GM_*}{R_*}
+   \label{eq:shock}
+   \end{equation}
+ и за температурата на акреционния фронт се получава \(T_\mathrm{shock}\sim 10^6\) K,
+ достатъчна да йонизира водорода (\(k_BT_\mathrm{shock}\gg13.6\ \mathrm{eV}\)).
+За идеален моноатомен газ вътрешната енергия е:
+\begin{equation}
+   U=\frac{3}{2}\frac{M}{\mu}\mathcal{R} T
+   \label{eq:thermal-energy}
+\end{equation}
+Замествайки \(T_\mathrm{shock}\) от уравнение \ref{eq:shock} получаваме топлинната енергия, отделена в преминалата през ударната вълна газова маса \(\dot{M}\):
+\begin{equation}
+U_\mathrm{thermal}=\frac{3}{2}\frac{M}{\mu}\mathcal{R}T_\mathrm{shock}=\frac{9}{16}\frac{GM_*\dot{M}}{R_*}=\frac{9}{16}L_\mathrm{acc}
+\end{equation}
+Зад акреционния фронт останалата част от енергийния запас на потока се разпределя зa намаляне кинетична енергия на потока:
+\begin{equation}
+   E_\mathrm{k}=\frac{1}{2}\dot{M}v^2=\frac{1}{2}\dot{M}\Big(\frac{1}{4}v_{ff}\Big)^2=\frac{1}{16}L_\mathrm{acc}
+   \end{equation}
+и работата за компресия:
+\begin{equation}
+\dot{W_\mathrm{comp}}=L_\mathrm{acc}-U_\mathrm{thermal}-E_\mathrm{k}=\frac{6}{16}L_\mathrm{acc}
+\end{equation}
+Тъй като плътността след ударната вълна е малка (\(\rho \approx 10^{-10} \ \mathrm{g \ cm^{-3}}\)) времето за радиативно охлаждане
+е практически мигновено.
+При последващо забавяне до покой върху повърхността цялата енергия на падащатия газ се е излъчила
+като фотони (\(L_\mathrm{rad}\approx L_\mathrm{acc}\)) в зоната на прозрачност на протозвездата, в която
+също се е излъчила и светимостта от гравитационното свиване на ядрото \(L_\mathrm{KH}\):
+\begin{equation}
+   L_\mathrm{KH}=\frac{3}{7}\frac{GM_*^2}{R_*^2}\left|\frac{dR_*}{dt}\right|
+   \label{eq:KH}
+\end{equation}
+Газът се утаява върху повърхността на протозвездата под формата на дисоцииран (атомарен) водород.
+Тотално излъчената енергия e \( L_\mathrm{tot}=L_\mathrm{KH} + L_\mathrm{acc}\).
+При \(R_*\approx 5R_\odot \), \( \dot{M} \approx 10^{-5}\ \mathrm{M_\odot \ yr^{-1}} \) 
+и \( dR_*/dt \approx 10^{-5} \ \mathrm{R_\odot \ yr^{-1}} \):\\
+\(L_\mathrm{KH}\approx 0.54 L_\odot ; \ L_\mathrm{acc}\approx 63L_\odot \Rightarrow L_\mathrm{tot}\approx 64L_\odot \). 
+Обвивката от молекулярен водород над акреционната ударна вълна постепенно деградира излъчването.
+За оценка на радиуса, при който фотоните успяват да напуснат облака:
+\begin{equation}
+   R_\mathrm{phot}=1/\kappa(T)\rho(R_\mathrm{phot})
+\end{equation}
+Използвайки средната непрозрачност на Роселанд:
+\begin{equation}
+   \kappa (T) \approx \kappa_0\Big(\frac{T}{300}\Big)^{\alpha} 
+\end{equation}
+където \( \kappa_0 \approx 4.8 \ \mathrm{cm^2 g^{-1}}\) и \(\alpha =0.8 \) и:
+\begin{equation}
+   \rho(r)=\frac{\dot{M}}{4\pi r^2 \left| v(r)\right|} 
+\end{equation}
+Като заместим \(v_\mathrm{ff} \) от \ref{eq:free-fall} и приемем че излъчването е като абсолютно черно тяло \(T = (L_\mathrm{tot}/4\pi \sigma R_\mathrm{phot}^2 )^{1/4}\) 
+получаваме \(R_\mathrm{phot}\approx 6.7 \ \mathrm{AU}\) и \(T\approx 300\ \mathrm{K}\).
+Следователно излъчването е в инфрачервения спектър. Протозвездата не е оптически видима.
+
+Напълно конвективната вътрешност на протозвездата следва политропа с \(P=K\rho^{\gamma}\).
+От уравнението за хидростатично равновесие:
+\begin{equation}
+   \begin{split}
+      \frac{dP}{dr}&=\frac{GM\rho}{r^2}\\
+      \Rightarrow P_c&\propto \frac{GM_*^2}{R_*^4}
+   \end{split}
+\end{equation}
+и \(\rho \propto M/R^3 \):
+\begin{equation}
+   K=\frac{GM_*^2/R_*^4}{(M_*/R_*^3)^{5/3}}=GM_*^{1/3}R_*
+   \label{eq:laneK}
+\end{equation}
+ Като вземем дефиницията за ентропията и заместим:
+\begin{equation}
+\begin{split}
+s &= \frac{\mathcal{R}}{\mu(\gamma-1)}
+      \ln\Big(\frac{P}{\rho^\gamma}\Big)+s_0= \frac{3}{2}\frac{\mathcal{R}}{\mu}\ln K+s_0 \\
+  &\Rightarrow K \propto
+      \exp\Big(\frac{2\mu}{3\mathcal{R}}\Delta S\Big)
+   \end{split}
+   \label{eq:entropy}
+\end{equation}
+Приравнявайки \ref{eq:laneK} и \ref{eq:entropy}, решавайки за R:
+\begin{equation}
+   R_*= M_*^{-1/3}\exp\Big(\frac{2\mu}{3\mathcal{R}}\Delta S\Big)
+   \label{eq:radius-mass}
+\end{equation}
+При адиабатна акреция без промяна на ентропията (\(\Delta S=0\)) радиусът намалява единствено поради нарастващата гравитация и \(R_*=M_*^{-1/3}\).
+В случая на истинската протозвезда, ударната вълна зарявайки падащия газ внася ентропия (\(dS>0\)) и експоненциалния член в \ref{eq:radius-mass} преудолява множитела \(M_*^{-1/3}\)
+и звездата се раздува с увеличаване на натрупаната маса.
+
+\subsection{Горене на деутерия}
+От \ref{eq:thermal-energy} и \ref{eq:gravitational-energy}, следва, че:
+\begin{equation}
+T=\frac{1}{5}\frac{\mu}{\mathcal{R}}\frac{GM}{R} \ \Rightarrow \ T\propto \frac{M}{R}
+\label{eq:temperature}
+\end{equation}
+Въпреки че звездата се надува по време на акрецията, централната температура продължава
+да расте тъй като масата се увеличава по-бързо от радиуса - от \ref{eq:temperature} и \ref{eq:radius-mass}: \(T\propto M_*^{1-\alpha }\), (\(\alpha < 1\))
+ В даден момент температурата и плътността (\(\rho \approx 1 \ \mathrm{g\  cm^{-3}}\)) ще са достатъчни
+за запалването на деутерия създаден при Големия Взрив \citep{2007SSRv..130....5G} в ядрото.
+\begin{equation*}
+   \ce{^2H + ^1H -> ^3_2He + \gamma}
+\end{equation*}
+За енергийния запас:
+\begin{equation}
+   E_D=f_D\epsilon_D[D/H]XM
+\end{equation}
+Тук \(f_D\) е частта от деутерия която участва в реакцията. \(\epsilon_D\approx 2.6\times10^{18} \ \mathrm{erg \ g^{-1}}\) е специфичната енергия при горенето, 
+\([D/H]=2\times10^{-5}\) е отношението на деутерия към водорода в междузвездното пространство, \(\epsilon_D\approx 2.6\times10^{18} \ \mathrm{erg \ g^{-1}}\)
+относителната енергия при реакцията. Тъй като броя реакции а изключително чувствителен на температурата (\(f_D\propto T^{11.8}\)), 
+при малкото увеличение на отношението \(M/R\), \(T_c\) ще се увеличи, което от \ref{eq:temperature} ще доведе до намаляне на радиуса, което 
+от своя страна ще намали \(T_c\), т.е горенето действа като термостат и задържа промяната на \(T_c\) на звездата.
+От \ref{eq:energy}: \(L_D\approx 15L_\odot\). Продължителността на горенето на деутерии:
+\begin{equation}
+   t_D\equiv \frac{E_D}{L_D}=\frac{M_*}{\dot{M}}\approx10^5 \ \mathrm{yr}
 \end{equation}
 
-\section{Citations and maths examples}
+\subsection{T Бик фаза}
+С намаляне на акрецията и оформящия се около звездата диск от оставащия падащ материал, който е пропуснал ядрото при движението си около него звездата
+става оптически видима и е представител на клас T Бик.
+Излъчвайки гравитационната енергия (уравнение \ref{eq:KH}) загубата на ентропия резултира в свиване на Келвин-Хелмхолц \(R=M^{-1/3}\exp{(-C\Delta S)}\)
+на ядрото.
+\subsection{Горене на литии}
+С увеличаване на температурата в ядрото, при достигане \(T_c \approx 2.5-3\times10^6 \ \mathrm{K}\) се запалва лития.
+\subsection{Трек на Хаяши}
+И двата процеса протичат по трека на Хаяши, докато звездата е напълно конвективна: 
+звездата става оптически видима на линията на раждане в горният край на трека, по време на финалния етап
+от изгарянето на деутерия. При свиване на ядрото звездата се движи надолу по трака при почти
+постоянна температура \(T_\mathrm{eff}\). Атмосферата на звездата е от предимно неутрален водород (\(\approx70\%)\) и частично 
+йонизирани метали (\(\approx1-2\%\)) (заради по-ниския йонизационен потенциал). Неутралния водород захваща свободен електрон от металите.
+Отрицателния водорен йон заедно с свободните електрони контролират прозрачността 
+чрез поглъщането на широк спектър от инфрачервени и видими фотони чрез фотоотделяне:
+\begin{equation*}
+   \ce{H^- ->[h\nu] H + e^-}
+\end{equation*}
+Неутралния водороден атом е прозрачен и за възбуждането му са нужни UV фотони. Следователно непрозрачността зависи от концентрацията на електрони \(n_e\)
+и температурата по уравнението на Саха:
+\begin{equation}
+   \kappa\propto n_e \propto \rho^{1/2}T^9
+\end{equation}
+От условието за хидростатично равновесие:
+\begin{equation}
+   \begin{split}
+\frac{dP}{dr} &=-\frac{GM\rho}{r^2} \\
+&\Rightarrow P\sim \frac{GM\rho}{R}\Rightarrow P\sim\frac{GM^2}{R}
+   \end{split}
+\end{equation}
 
    In this section the one-zone model of \citet{baker},
    originally used to study the Cephe{\"{\i}}d pulsation mechanism, will
@@ -136,41 +302,7 @@ explicit the general conclusions that can be drawn from the paper.}
    for dynamical, secular and vibrational (or pulsational)
    stability (Eqs.\ (34a,\,b,\,c) in Baker \citeyear{baker}).
    
-   \begin{equation}
-    \label{eq1}
-      \tau_{\mathrm{co}} = \frac{E_{\mathrm{th}}}{L_{r0}} \,,
-   \end{equation}
-   and the \emph{local free-fall time}
-   \begin{equation}
-      \tau_{\mathrm{ff}} =
-         \sqrt{ \frac{3 \pi}{32 G} \frac{4\pi r_0^3}{3 M_{\mathrm{r}}}
-}\,,
-   \end{equation}
-   Baker's $K$ and $\sigma_0$ have the following form:
-   \begin{eqnarray}
-   \label{eq3}
-      \sigma_0 & = & \frac{\pi}{\sqrt{8}}
-                     \frac{1}{ \tau_{\mathrm{ff}}} \\
-      K        & = & \frac{\sqrt{32}}{\pi} \frac{1}{\delta}
-                        \frac{ \tau_{\mathrm{ff}} }
-                             { \tau_{\mathrm{co}} }\,;
-   \end{eqnarray}
-   where $ E_{\mathrm{th}} \approx m (P_0/{\rho_0})$ has been used and
-   \begin{equation}
-   \begin{array}{l}
-      \delta = - \left(
-                    \frac{ \partial \ln \rho }{ \partial \ln T }
-                 \right)_P \\
-      e=mc^2
-   \end{array}
-   \end{equation}
-   is a thermodynamical quantity which is of order $1$ and equal to $1$
-   for nonreacting mixtures of classical perfect gases. The physical
-   meaning of $ \sigma_0 $ and $K$ is clearly visible in the equations
-   above. $\sigma_0$ represents a frequency of the order one per
-   free-fall time. $K$ is proportional to the ratio of the free-fall
-   time and the cooling time. Substituting into Baker's criteria, using
-   thermodynamic identities and definitions of thermodynamic quantities,
+  
    \begin{displaymath}
       \Gamma_1      = \left( \frac{ \partial \ln P}{ \partial\ln \rho}
                            \right)_{S}    \, , \;
@@ -666,40 +798,6 @@ teger tempus convallis augue. Etiam facilisis.
 % - join the .bib files when you upload your source files
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{thebibliography}{}
-
-  \bibitem[Baker(1966)]{baker} Baker, N. 1966,
-      in Stellar Evolution,
-      ed.\ R. F. Stein,\& A. G. W. Cameron
-      (Plenum, New York) 333
-
-   \bibitem[Balluch(1988)]{balluch} Balluch, M. 1988,
-      A\&A, 200, 58
-
-   \bibitem[Cox(1980)]{cox} Cox, J. P. 1980,
-      Theory of Stellar Pulsation
-      (Princeton University Press, Princeton) 165
-
-   \bibitem[Cox(1969)]{cox69} Cox, A. N.,\& Stewart, J. N. 1969,
-      Academia Nauk, Scientific Information 15, 1
-
-   \bibitem[Mizuno(1980)]{mizuno} Mizuno H. 1980,
-      Prog. Theor. Phys., 64, 544
-   
-   \bibitem[Tscharnuter(1987)]{tscharnuter} Tscharnuter W. M. 1987,
-      A\&A, 188, 55
-  
-   \bibitem[Terlevich(1992)]{terlevich} Terlevich, R. 1992, in ASP Conf. Ser. 31,
-      Relationships between Active Galactic Nuclei and Starburst Galaxies,
-      ed. A. V. Filippenko, 13
-
-   \bibitem[Yorke(1980a)]{yorke80a} Yorke, H. W. 1980a,
-      A\&A, 86, 286
-
-   \bibitem[Zheng(1997)]{zheng} Zheng, W., Davidsen, A. F., Tytler, D. \& Kriss, G. A.
-      1997, preprint
-\end{thebibliography}
-
 
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Example below of non-structurated natbib references  
@@ -743,7 +841,8 @@ teger tempus convallis augue. Etiam facilisis.
 % \end{thebibliography}
 
 
-
+\bibliographystyle{aa}
+\bibliography{Solar_Overview}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Appendices must be placed after   \end{thebibliography}

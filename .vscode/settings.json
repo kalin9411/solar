@@ -27,6 +27,6 @@
       "args": ["%DOCFILE%"]
     }
   ],
-  "latex-workshop.latex.recipe.default": "xelatex",
+  "latex-workshop.latex.recipe.default": "xelatex + bibtex",
   "latex-workshop.latex.autoBuild.run": "onSave"
 }
