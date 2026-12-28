@@ -205,42 +205,41 @@ U_\mathrm{thermal}=\frac{3}{2}\frac{M}{\mu}\mathcal{R}T_\mathrm{shock}=\frac{9}{
 получаваме \(R_\mathrm{phot}\approx 6.7 \ \mathrm{AU}\) и \(T\approx 300\ \mathrm{K}\).
 Следователно излъчването е в инфрачервения спектър. Протозвездата не е оптически видима.
 
-Напълно конвективната вътрешност на протозвездата следва политропа с \(P=K\rho^{\gamma}\).
+Напълно конвективната вътрешност на протозвездата следва политропа с \(P=K\rho^{5/3}\).
 От уравнението за хидростатично равновесие:
 \begin{equation}
-   \begin{split}
-      \frac{dP}{dr}&=\frac{GM\rho}{r^2}\\
-      \Rightarrow P_c&\propto \frac{GM_*^2}{R_*^4}
-   \end{split}
+\frac{dP}{dr}=-\frac{GM\rho}{r^2} \Rightarrow P_c\sim \frac{GM_*^2}{R_*^4}
+\label{eq:hydrostatic}
 \end{equation}
 и \(\rho \propto M/R^3 \):
 \begin{equation}
    K=\frac{GM_*^2/R_*^4}{(M_*/R_*^3)^{5/3}}=GM_*^{1/3}R_*
    \label{eq:laneK}
 \end{equation}
- Като вземем дефиницията за ентропията и заместим:
+ Като вземем дефиницията за ентропията и заместим: \footnote{Разликата между начално и крайно състояние \(\Delta s \equiv s - s_0\) е добавената минус отделената ентропия.}
+
 \begin{equation}
 \begin{split}
-s &= \frac{\mathcal{R}}{\mu(\gamma-1)}
+&s = \frac{\mathcal{R}}{\mu(\gamma-1)}
       \ln\Big(\frac{P}{\rho^\gamma}\Big)+s_0= \frac{3}{2}\frac{\mathcal{R}}{\mu}\ln K+s_0 \\
-  &\Rightarrow K \propto
-      \exp\Big(\frac{2\mu}{3\mathcal{R}}\Delta S\Big)
+  \Rightarrow &K \propto
+      \exp\Big(\frac{2\mu}{3\mathcal{R}}\Delta s\Big)
    \end{split}
    \label{eq:entropy}
 \end{equation}
 Приравнявайки \ref{eq:laneK} и \ref{eq:entropy}, решавайки за R:
 \begin{equation}
-   R_*= M_*^{-1/3}\exp\Big(\frac{2\mu}{3\mathcal{R}}\Delta S\Big)
+   R_*= M_*^{-1/3}\exp\Big(\frac{2\mu}{3\mathcal{R}}\Delta s\Big)
    \label{eq:radius-mass}
 \end{equation}
-При адиабатна акреция без промяна на ентропията (\(\Delta S=0\)) радиусът намалява единствено поради нарастващата гравитация и \(R_*=M_*^{-1/3}\).
-В случая на истинската протозвезда, ударната вълна зарявайки падащия газ внася ентропия (\(dS>0\)) и експоненциалния член в \ref{eq:radius-mass} преудолява множитела \(M_*^{-1/3}\)
+При адиабатна акреция без промяна на ентропията (\(\Delta s=0\)) радиусът намалява единствено поради нарастващата гравитация и \(R_*=M_*^{-1/3}\).
+В случая на истинската протозвезда, ударната вълна загрявайки падащия газ внася ентропия (\(\Delta s>0\)) - експоненциалния член в \ref{eq:radius-mass} преудолява множитела \(M_*^{-1/3}\)
 и звездата се раздува с увеличаване на натрупаната маса.
 
 \subsection{Горене на деутерия}
 От \ref{eq:thermal-energy} и \ref{eq:gravitational-energy}, следва, че:
 \begin{equation}
-T=\frac{1}{5}\frac{\mu}{\mathcal{R}}\frac{GM}{R} \ \Rightarrow \ T\propto \frac{M}{R}
+T_\mathrm{c}=\frac{1}{5}\frac{\mu}{\mathcal{R}}\frac{GM_*}{R_*} \ \Rightarrow \ T_\mathrm{c}\propto \frac{M_*}{R_*}
 \label{eq:temperature}
 \end{equation}
 Въпреки че звездата се надува по време на акрецията, централната температура продължава
@@ -256,7 +255,7 @@ T=\frac{1}{5}\frac{\mu}{\mathcal{R}}\frac{GM}{R} \ \Rightarrow \ T\propto \frac{
 \end{equation}
 Тук \(f_D\) е частта от деутерия която участва в реакцията. \(\epsilon_D\approx 2.6\times10^{18} \ \mathrm{erg \ g^{-1}}\) е специфичната енергия при горенето, 
 \([D/H]=2\times10^{-5}\) е отношението на деутерия към водорода в междузвездното пространство, \(\epsilon_D\approx 2.6\times10^{18} \ \mathrm{erg \ g^{-1}}\)
-относителната енергия при реакцията. Тъй като броя реакции а изключително чувствителен на температурата (\(f_D\propto T^{11.8}\)), 
+относителната енергия при реакцията. Тъй като броя реакции е изключително чувствителен на температурата (\(f_D\propto T^{11.8}\)), 
 при малкото увеличение на отношението \(M/R\), \(T_c\) ще се увеличи, което от \ref{eq:temperature} ще доведе до намаляне на радиуса, което 
 от своя страна ще намали \(T_c\), т.е горенето действа като термостат и задържа промяната на \(T_c\) на звездата.
 От \ref{eq:energy}: \(L_D\approx 15L_\odot\). Продължителността на горенето на деутерии:
@@ -267,14 +266,18 @@ T=\frac{1}{5}\frac{\mu}{\mathcal{R}}\frac{GM}{R} \ \Rightarrow \ T\propto \frac{
 \subsection{T Бик фаза}
 С намаляне на акрецията и оформящия се около звездата диск от оставащия падащ материал, който е пропуснал ядрото при движението си около него звездата
 става оптически видима и е представител на клас T Бик.
-Излъчвайки гравитационната енергия (уравнение \ref{eq:KH}) загубата на ентропия резултира в свиване на Келвин-Хелмхолц \(R=M^{-1/3}\exp{(-C\Delta S)}\)
+Излъчвайки гравитационната енергия (\ref{eq:KH}) загубата на ентропия резултира в свиване на Келвин-Хелмхолц \(R=M^{-1/3}\exp{(-C\Delta S)}\)
 на ядрото.
 \subsection{Горене на литии}
-С увеличаване на температурата в ядрото, при достигане \(T_c \approx 2.5-3\times10^6 \ \mathrm{K}\) се запалва лития.
+С увеличаване на температурата в ядрото, при достигане \(T_c \approx 2.5-3\times10^6 \ \mathrm{K}\) се запалва преобладаващия изотоп \(\ce{^7Li}\). 
+Конвективната циркулация пренася материала от фотосферата към горещото ядро и заради това повечето литии бива превърнат в хелии:
+\begin{equation*}
+   \ce{^7Li + ^1H -> 2^4He}
+\end{equation*}
 \subsection{Трек на Хаяши}
 И двата процеса протичат по трека на Хаяши, докато звездата е напълно конвективна: 
 звездата става оптически видима на линията на раждане в горният край на трека, по време на финалния етап
-от изгарянето на деутерия. При свиване на ядрото звездата се движи надолу по трака при почти
+от изгарянето на деутерия. При свиване на ядрото звездата се движи надолу по трека при почти
 постоянна температура \(T_\mathrm{eff}\). Атмосферата на звездата е от предимно неутрален водород (\(\approx70\%)\) и частично 
 йонизирани метали (\(\approx1-2\%\)) (заради по-ниския йонизационен потенциал). Неутралния водород захваща свободен електрон от металите.
 Отрицателния водорен йон заедно с свободните електрони контролират прозрачността 
@@ -285,976 +288,1055 @@ T=\frac{1}{5}\frac{\mu}{\mathcal{R}}\frac{GM}{R} \ \Rightarrow \ T\propto \frac{
 Неутралния водороден атом е прозрачен и за възбуждането му са нужни UV фотони. Следователно непрозрачността зависи от концентрацията на електрони \(n_e\)
 и температурата по уравнението на Саха:
 \begin{equation}
-   \kappa\propto n_e \propto \rho^{1/2}T^9
-\end{equation}
-От условието за хидростатично равновесие:
-\begin{equation}
    \begin{split}
-\frac{dP}{dr} &=-\frac{GM\rho}{r^2} \\
-&\Rightarrow P\sim \frac{GM\rho}{R}\Rightarrow P\sim\frac{GM^2}{R}
+\kappa &\propto n_e \propto \rho^{1/2}T^9\\
+\Rightarrow \kappa &\propto \Big(\frac{P}{T}\Big)^{1/2}T^9=P^{1/2}T^{17/2}
+      \label{eq:kappaphot}
    \end{split}
 \end{equation}
+От дефиницията за прозрачност и фотосфера:
+\begin{equation}
+   \begin{split}
+    dr=\frac{d\tau}{\kappa\rho}\quad ; \quad \tau \approx \frac{2}{3}
+   \end{split}
+   \label{eq:photosphere}
+\end{equation}
+и замествайки в \ref{eq:hydrostatic}:
+\begin{equation*}
+   P_\mathrm{phot}=\frac{2}{3}\frac{GM_*}{R_*^2\kappa }
+\end{equation*}
+и от \ref{eq:kappaphot} получаваме атмосферната зависимост:
+\begin{equation}
+      P_\mathrm{phot}\propto M_*^{2/3}R_*^{-4/3}T_\mathrm{eff}^{-17/3}
+      \label{eq:hayashi-exterior}
+\end{equation}
+За вътрешността използваме адиабата:
+\begin{equation}
+P=K\Big(\frac{P}{T}\Big)^{5/3}\quad \Rightarrow \quad K=P^{-2/3}/T^{5/3}
+\label{eq:K-interior}
+\end{equation}
+Тъй като звездата е конвективна и материала е равномерно смесен, адиабатната костанта К е еднаква в интериора:
+\begin{equation*}
+K=\frac{P_c}{\rho_c^{5/3}}=\frac{P_c}{(M_*/R_*^3)^{5/3}}
+\end{equation*}
+Замествайки \(P_c\) от \ref{eq:hydrostatic}:
+\begin{equation}
+K=\frac{M_*^2/R_*^4}{M_*^{5/3}R_*^{-5}}=M_*^{1/3}R_*
+\label{eq:K-interior-2}
+\end{equation}
+Приравнявайки \ref{eq:K-interior} на \ref{eq:K-interior-2} получаваме израз за налягането на повърхността чрез адиабатата:
+\begin{equation}
+P_\mathrm{phot}\propto M_*^{1/3}R_*^{-3/2}T_\mathrm{eff}^{5/2}
+ \label{eq:hayashi-interior}
+\end{equation}
+Приравняването външното фотосферно \ref{eq:hayashi-exterior} на вътрешното адиабатно налягане \ref{eq:hayashi-interior} 
+дава слабата зависимост на промяната на радиуса, облуславяща вертикалния трак:
+\begin{equation}
+   T_\mathrm{eff}\propto M_*^{1/7}R_*^{1/49}\approx 3700 \ \mathrm{K}
+\end{equation}
 
-   In this section the one-zone model of \citet{baker},
-   originally used to study the Cephe{\"{\i}}d pulsation mechanism, will
-   be briefly reviewed, see Fig.~\ref{fig1}, Table~\ref{t7} and Eq. (\ref{eq3}).
-   For the one-zone-model Baker obtains necessary conditions
-   for dynamical, secular and vibrational (or pulsational)
-   stability (Eqs.\ (34a,\,b,\,c) in Baker \citeyear{baker}).
+
+
+\subsection{Трек на Хенией}
+Непрозрачността в ядрото e определена от фотони блъскащи се в свободните електрони и йони 
+в газа на напълно йонизирания водород по закона на Крамер:
+\begin{equation}
+   \kappa \propto \frac{\rho}{T^{3.5}}
+   \label{eq:kramer}
+\end{equation}
+С повишаването на температурата при свиването, непрозрачността пада, тъй като електроните се движат твърде бързо покрай 
+йоните и промеждутъка в който могат да взаимодействат с фотоните намалява. Средата става прозрачна и \(\nabla_\mathrm{rad} < \nabla_\mathrm{ad}\) и 
+резултата е формиране на радиативно ядро.
+Oт (у-ние на L dT/dr), замествайки \(r \sim R\) и \(dT/dr \sim T_c/R\):
+\begin{equation}
+L_\mathrm{int} \propto \frac{R_*^2T_c^4}{\kappa \rho R_*}=\frac{R_*T_c^4}{\kappa \rho}
+\label{eq:lum-henyey}
+\end{equation}
+От \ref{eq:kramer}, \ref{eq:temperature} и \(\rho \propto M/R^3\):
+\begin{equation}
+   \kappa \propto \frac{M_*}{R_*^3}\Big(\frac{R_*}{M_*}\Big)^{3.5}=M_*^{-2.5}R_*^{0.5}
+\end{equation}
+Замествайки обратно в \ref{eq:lum-henyey}:
+\begin{equation}
+   L_\mathrm{int} \propto \frac{R_*(M_*/R_*)^4}{(M_*/R_*)M_*^{-2.5}R_*^{0.5}}=M^{5.5}R^{-0.5}
+\end{equation}
+Тъй като цялата енергия от ядрото трябва да се излъчи от фотосферата:
+\begin{equation}
+   \begin{split}
+L=4\pi R_*^2&T^4_\mathrm{eff}\propto M_*^{5.5}R_*^{-0.5} \\
+&T_\mathrm{eff}\propto M_*^{11/8}R_*^{-5/8}
+   \end{split}
+\end{equation}
+Свиването става при почти постоянна светимост и загряване на фотосферата. Вертикалния трак 
+преминава в хоризонтален.
+\subsection{Главна последователност}
+В момент от свиването централната температура ще достигне прагът за запалване на водорода \(T_\mathrm{c}\approx 1.5\times 10^7 \ \mathrm{K}\). 
+В този момент гравитационното свиване се прекратява и звездата се появява на Главната последователност с нулева възраст (Zero-age main sequence).
+Времето за пребиваване:
+\begin{equation}
+t_\mathrm{MS}=
+\end{equation}
+
+%    In this section the one-zone model of \citet{baker},
+%    originally used to study the Cephe{\"{\i}}d pulsation mechanism, will
+%    be briefly reviewed, see Fig.~\ref{fig1}, Table~\ref{t7} and Eq. (\ref{eq3}).
+%    For the one-zone-model Baker obtains necessary conditions
+%    for dynamical, secular and vibrational (or pulsational)
+%    stability (Eqs.\ (34a,\,b,\,c) in Baker \citeyear{baker}).
    
   
-   \begin{displaymath}
-      \Gamma_1      = \left( \frac{ \partial \ln P}{ \partial\ln \rho}
-                           \right)_{S}    \, , \;
-      \chi^{}_\rho  = \left( \frac{ \partial \ln P}{ \partial\ln \rho}
-                           \right)_{T}    \, , \;
-      \kappa^{}_{P} = \left( \frac{ \partial \ln \kappa}{ \partial\ln P}
-                           \right)_{T}
-   \end{displaymath}
-   \begin{displaymath}
-      \nabla_{\mathrm{ad}} = \left( \frac{ \partial \ln T}
-                             { \partial\ln P} \right)_{S} \, , \;
-      \chi^{}_T       = \left( \frac{ \partial \ln P}
-                             { \partial\ln T} \right)_{\rho} \, , \;
-      \kappa^{}_{T}   = \left( \frac{ \partial \ln \kappa}
-                             { \partial\ln T} \right)_{T}
-   \end{displaymath}
+%    \begin{displaymath}
+%       \Gamma_1      = \left( \frac{ \partial \ln P}{ \partial\ln \rho}
+%                            \right)_{S}    \, , \;
+%       \chi^{}_\rho  = \left( \frac{ \partial \ln P}{ \partial\ln \rho}
+%                            \right)_{T}    \, , \;
+%       \kappa^{}_{P} = \left( \frac{ \partial \ln \kappa}{ \partial\ln P}
+%                            \right)_{T}
+%    \end{displaymath}
+%    \begin{displaymath}
+%       \nabla_{\mathrm{ad}} = \left( \frac{ \partial \ln T}
+%                              { \partial\ln P} \right)_{S} \, , \;
+%       \chi^{}_T       = \left( \frac{ \partial \ln P}
+%                              { \partial\ln T} \right)_{\rho} \, , \;
+%       \kappa^{}_{T}   = \left( \frac{ \partial \ln \kappa}
+%                              { \partial\ln T} \right)_{T}
+%    \end{displaymath}
 
 
-
-%_____________________________________________________________
-%                     Onecolumn continued float (place early!)
-%-------------------------------------------------------------
-   \begin{figure*}
-        \centering
-        \includegraphics{figure.eps}
-        \includegraphics[angle=90]{figure.eps}
-        \includegraphics{figure.eps}
-        {\caption{A onecolumn \textbackslash figure* with six graphics}}
-        \ContinuedFloat %      \usepackage{subcaption}
-        \includegraphics[angle=90]{figure.eps}
-        \includegraphics{figure.eps}
-        \includegraphics[angle=90]{figure.eps}
-        \caption{continued.}
-        \label{FigGam}%
-    \end{figure*}
 
 % %_____________________________________________________________
-% %                      Another onecolumn float (place early!)
+% %                     Onecolumn continued float (place early!)
 % %-------------------------------------------------------------
-% \begin{figure*}[ht!]
-%    \resizebox{\hsize}{!}
-%             {\includegraphics {figure.eps}}
-%             %{\includegraphics[bb=10 20 100 100,clip]{figure.eps}}
-%       \caption{Another onecolumn figure*}
-%          \label{wide}
-% \end{figure*}
-% \twocolumn
+%    \begin{figure*}
+%         \centering
+%         \includegraphics{figure.eps}
+%         \includegraphics[angle=90]{figure.eps}
+%         \includegraphics{figure.eps}
+%         {\caption{A onecolumn \textbackslash figure* with six graphics}}
+%         \ContinuedFloat %      \usepackage{subcaption}
+%         \includegraphics[angle=90]{figure.eps}
+%         \includegraphics{figure.eps}
+%         \includegraphics[angle=90]{figure.eps}
+%         \caption{continued.}
+%         \label{FigGam}%
+%     \end{figure*}
+
+% % %_____________________________________________________________
+% % %                      Another onecolumn float (place early!)
+% % %-------------------------------------------------------------
+% % \begin{figure*}[ht!]
+% %    \resizebox{\hsize}{!}
+% %             {\includegraphics {figure.eps}}
+% %             %{\includegraphics[bb=10 20 100 100,clip]{figure.eps}}
+% %       \caption{Another onecolumn figure*}
+% %          \label{wide}
+% % \end{figure*}
+% % \twocolumn
+% % \clearpage
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% \section{Figures examples}
+% Examples of figures using graphicx. 
+% The guide "Using Imported Graphics in LaTeX2e" by Keith Reckdahl
+% is available on a lot of \LaTeX public servers or CTAN mirrors.
+
+
+% %_____________________________________________________________
+% %                        A figure as large as the column width
+% %-------------------------------------------------------------
+%    \begin{figure}[ht!]
+%    \centering
+%    \includegraphics[width=\hsize]{figure.eps}
+%       \caption{Figure as large as the column width}
+%          \label{fig1}
+%    \end{figure}
+% %
+% %_____________________________________________________________
+% %                                             A rotated figure
+% %-------------------------------------------------------------
+%    \begin{figure}[ht!]
+%    \centering
+%    \includegraphics[angle=-90,width=2cm]{figure.eps}
+%       \caption{Rotated figure}
+%          \label{fig2}
+%    \end{figure}
+% %
+% %_____________________________________________________________
+% %                        Figure with caption on the right side
+% %-------------------------------------------------------------
+%    \begin{figure}[ht!]
+%    \sidecaption
+%    \includegraphics[width=2cm]{figure.eps}
+%       \caption{Figure with caption on the right side}
+%          \label{fig3}
+%    \end{figure}
+
+
+% %_____________________________________________________________
+% %                                Figure with a new BoundingBox
+% %-------------------------------------------------------------
+%    \begin{figure}
+%    \centering
+%    \includegraphics[bb=5 20 60 60,width=3cm,clip]{figure.eps}
+%       \caption{Figure with a new BoundingBox}
+%          \label{fig4}
+%    \end{figure}
+
+
+
+% %_____________________________________________________________
+% %                              A figure including two graphics
+% %-------------------------------------------------------------
+%    \begin{figure}[ht!]
+%    \centering
+%     \includegraphics{figure.eps}
+%     \includegraphics[angle=90]{figure.eps}
+%     \includegraphics{figure.eps}
+%       \caption{A figure including three graphics}
+%          \label{fig5}
+%    \end{figure}
+
+
+% %_____________________________________________________________
+% %                                   Continued figure numbering
+% %      \usepackage{subcaption} and the command \ContinuedFloat
+% %-------------------------------------------------------------
+
+%     \begin{figure}
+%     \centering
+%     \includegraphics[width=3cm]{figure.eps}
+%       \caption{Continued figure numbering}
+%          \label{cont1}
+    
+%     \centering
+%     \ContinuedFloat %      \usepackage{subcaption}
+%     \includegraphics[width=3cm]{figure.eps}
+%         \caption{continued.}
+%              \label{cont2}
+
+%     \centering
+%     \ContinuedFloat %      \usepackage{subcaption}
+%     \includegraphics[width=3cm]{figure.eps}
+%         \caption{continued.}
+%              \label{cont3}
+%     \end{figure}
+
+
 % \clearpage
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \section{Tables examples}
+
+
+
+% The jump in table numbering below is caused by the command
+% \textbackslash longtable*. This command only works in the onecolumn
+% environment. For this reason, we recommend either:
+% \begin{itemize}
+% \item placing your long tables in onecolumn appendices (cf.~\ref{ltapp} and ~\ref{lsltapp}),
+% \item or using the longtab environment as illustrated by tables ~\ref{longtable1} and ~\ref{longtable2}.
+% Note that the longtab environment will preserve the table
+% numbering and automatically places long tables after the appendices.
+% They will be moved inside the appendices by the Publisher, if necessary.
+% \end{itemize}
+
+% %_____________________________________________________________
+% %                                             Simple A&A Table
+% %-------------------------------------------------------------
+% \begin{table}[ht!]
+% \caption{Simple A\&A Table}                 % title of Table
+% \label{table:1}    % is used to refer this table in the text
+% \centering                        % used for centering table
+% \begin{tabular}{c c c c}      % centered columns (4 columns)
+% \hline\hline               % inserts double horizontal lines
+% HJD & $E$ & Method\#2 & Method\#3 \\         % table heading
+% \hline                      % inserts single horizontal line
+%    1 & 50 & $-837$ & 970 \\    % inserting body of the table
+%    2 & 47 & 877    & 230 \\
+% \hline                                  %inserts single line
+% \end{tabular}
+% \end{table}
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %                                                  Long tables
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %_____________________________________________________________
+% %                     Long table using the longtab environment
+% %-------------------------------------------------------------
+% \longtab[1]{
+% \begin{longtable}{lllrrr}
+% \caption{A long table using the longtab environment}\\
+% \label{longtable1}\\
+% \hline\hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endfirsthead
+% \caption{continued.}\\
+% \hline\hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endhead
+% \hline
+% \endfoot
+% %%
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86
+% \footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+%                   & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
+% \end{longtable}
+% }
+
+
+% %_____________________________________________________________
+% %       Long table in landscape using the longtab environment
+% %-------------------------------------------------------------
+% \longtab[2]{
+% \begin{landscape}
+% \begin{longtable}{lllrrr}
+% \caption{A long landscape table using the longtab environment}\\
+% \label{longtable2} \\
+% \hline\hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endfirsthead
+% \caption{continued.}\\
+% \hline\hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endhead
+% \hline
+% \endfoot
+% %%
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86
+% \footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+%          Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
+% \end{longtable}
+% \end{landscape}
+% }
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %                                           End of long tables.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% %_____________________________________________________________
+% %                                             Table with notes
+% %-------------------------------------------------------------
+% % Single note
+% %-------------------------------------------------------------
+% \begin{table}[ht!]
+% \caption{\label{t7}Table with notes}
+% \centering
+% \begin{tabular}{lcc}
+% \hline\hline
+% Star&Spectral type&RA(J2000)\\
+% \hline
+% 69           &B1\,V     &09 15 54.046\\
+% LS~1267~(86) &O8\,V     &09 15 52.787\\
+% 24.6         &7.58      &1.37\\
+% \hline
+% MO 2-119     &B0.5\,V   &09 15 33.7\\
+% LS~1269      &O8.5\,V   &09 15 56.60\\
+% \hline
+% \end{tabular}
+% \tablefoot{The top panel shows likely members of Pismis~11. The bottom panel displays stars outside the clusters.}
+% \end{table}
+
+% %-------------------------------------------------------------
+% % More notes
+% %-------------------------------------------------------------
+% \begin{table}[ht!]
+% \caption{\label{t8}Table with multiple notes}
+% \centering
+% \begin{tabular}{lcc}
+% \hline\hline
+% Star&Spectral type&RA(J2000)\\
+% \hline
+% 69           &B1\,V     &09 15 54.046\\
+% LS~1267~(86) &O8\,V     &11.07\tablefootmark{a}\\
+% 24.6         &7.58\tablefootmark{1}&1.37\tablefootmark{a}\\
+% \hline
+% MO 2-119     &B0.5\,V   &11.74\tablefootmark{c}\\
+% LS~1269      &O8.5\,V   &10.85\tablefootmark{d}\\
+% \hline
+% \end{tabular}
+% \tablefoot{The top panel shows likely members of Pismis~11. The bottom panel displays stars outside the clusters.\\
+% \tablefoottext{a}{Photometry for MF13, LS~1267 and HD~80077 from
+% Dupont et al.}
+% \tablefoottext{b}{Photometry for LS~1262, LS~1269 from
+% Durand et al.}
+% \tablefoottext{c}{Photometry for MO2-119 from
+% Mathieu et al.}
+% }
+% \end{table}
+
+
+% %____________________________________________________________
+% %                                       Table with references
+% %-------------------------------------------------------------
+
+% \begin{table}[ht]
+%  \caption[]{\label{nearbylistaa2}Table with references}
+% \begin{tabular}{lccc}
+%  \hline \hline
+%  SN name&Epoch&Bands\\
+%  &
+%   (with respect to $B$ maximum) &
+%  &
+%  \\ \hline
+% 1981B   & 0 & {\it UBV}\\
+% 1990N   & 2, 7 & {\it UBVRI}\\
+% 1991M   & 3 & {\it VRI}\\
+% \hline
+% \noalign{\smallskip}
+% \multicolumn{4}{c}{ SNe 91bg-like} \\
+% \noalign{\smallskip}
+% \hline
+% 1991bg   & 1, 2 & {\it BVRI}\\
+% 1999by   & $-$5, $-$4, $-$3, 3, 4, 5 & {\it UBVRI}\\
+% \hline
+% \noalign{\smallskip}
+% \multicolumn{4}{c}{ SNe 91T-like} \\
+% \noalign{\smallskip}
+% \hline
+% 1991T   & $-$3, 0 & {\it UBVRI}\\
+% 2000cx  & $-$3, $-$2, 0, 1, 5 & {\it UBVRI}\\ %
+% \hline
+% \end{tabular}
+% \tablebib{(1)~\citet{zheng};
+% (2) \citet{mizuno}; (3) \citet{balluch}; (4) \citet{cox};
+% (5) \citet{cox69}; (6) \citet{tscharnuter}; (7) \citet{terlevich};
+% (8) \citet{yorke80a}.
+% }
+% \end{table}
+
+% \newpage 
+
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \section{Conclusions}
+% Lorem ipsum dolor sit amet,
+% consectetuer adipiscing elit. In hac habitasse platea dictumst. In-
+% teger tempus convallis augue. Etiam facilisis.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{acknowledgements}
+%       Part of this work was supported by \emph{ESO}, project
+%       number Ts~17/2--1.
+% \end{acknowledgements}
+
+
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % WARNING
+% % Please note that we have included the references below in
+% % order to compile the document, but we ask you to:
+% %
+% % - use BibTeX with the regular commands:
+% %   \bibliographystyle{aa} % style aa.bst
+% %   \bibliography{Yourfile} % your references Yourfile.bib
+% % - join the .bib files when you upload your source files
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Example below of non-structurated natbib references  
+% % To use the v8.3 macros with this form of composition of bibliography,
+% % the option "bibyear" should be added to the command line
+% % "\documentclass[bibyear]{aa}".
 % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% % \begin{thebibliography}{}
 
-\section{Figures examples}
-Examples of figures using graphicx. 
-The guide "Using Imported Graphics in LaTeX2e" by Keith Reckdahl
-is available on a lot of \LaTeX public servers or CTAN mirrors.
+% %   \bibitem[1966]{baker} Baker, N. 1966,
+% %       in Stellar Evolution,
+% %       ed.\ R. F. Stein,\& A. G. W. Cameron
+% %       (Plenum, New York) 333
 
+% %    \bibitem[1988]{balluch} Balluch, M. 1988,
+% %       A\&A, 200, 58
 
-%_____________________________________________________________
-%                        A figure as large as the column width
-%-------------------------------------------------------------
-   \begin{figure}[ht!]
-   \centering
-   \includegraphics[width=\hsize]{figure.eps}
-      \caption{Figure as large as the column width}
-         \label{fig1}
-   \end{figure}
-%
-%_____________________________________________________________
-%                                             A rotated figure
-%-------------------------------------------------------------
-   \begin{figure}[ht!]
-   \centering
-   \includegraphics[angle=-90,width=2cm]{figure.eps}
-      \caption{Rotated figure}
-         \label{fig2}
-   \end{figure}
-%
-%_____________________________________________________________
-%                        Figure with caption on the right side
-%-------------------------------------------------------------
-   \begin{figure}[ht!]
-   \sidecaption
-   \includegraphics[width=2cm]{figure.eps}
-      \caption{Figure with caption on the right side}
-         \label{fig3}
-   \end{figure}
+% %    \bibitem[1980]{cox} Cox, J. P. 1980,
+% %       Theory of Stellar Pulsation
+% %       (Princeton University Press, Princeton) 165
 
+% %    \bibitem[1969]{cox69} Cox, A. N.,\& Stewart, J. N. 1969,
+% %       Academia Nauk, Scientific Information 15, 1
 
-%_____________________________________________________________
-%                                Figure with a new BoundingBox
-%-------------------------------------------------------------
-   \begin{figure}
-   \centering
-   \includegraphics[bb=5 20 60 60,width=3cm,clip]{figure.eps}
-      \caption{Figure with a new BoundingBox}
-         \label{fig4}
-   \end{figure}
-
-
-
-%_____________________________________________________________
-%                              A figure including two graphics
-%-------------------------------------------------------------
-   \begin{figure}[ht!]
-   \centering
-    \includegraphics{figure.eps}
-    \includegraphics[angle=90]{figure.eps}
-    \includegraphics{figure.eps}
-      \caption{A figure including three graphics}
-         \label{fig5}
-   \end{figure}
-
-
-%_____________________________________________________________
-%                                   Continued figure numbering
-%      \usepackage{subcaption} and the command \ContinuedFloat
-%-------------------------------------------------------------
-
-    \begin{figure}
-    \centering
-    \includegraphics[width=3cm]{figure.eps}
-      \caption{Continued figure numbering}
-         \label{cont1}
-    
-    \centering
-    \ContinuedFloat %      \usepackage{subcaption}
-    \includegraphics[width=3cm]{figure.eps}
-        \caption{continued.}
-             \label{cont2}
-
-    \centering
-    \ContinuedFloat %      \usepackage{subcaption}
-    \includegraphics[width=3cm]{figure.eps}
-        \caption{continued.}
-             \label{cont3}
-    \end{figure}
-
-
-\clearpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Tables examples}
-
-
-
-The jump in table numbering below is caused by the command
-\textbackslash longtable*. This command only works in the onecolumn
-environment. For this reason, we recommend either:
-\begin{itemize}
-\item placing your long tables in onecolumn appendices (cf.~\ref{ltapp} and ~\ref{lsltapp}),
-\item or using the longtab environment as illustrated by tables ~\ref{longtable1} and ~\ref{longtable2}.
-Note that the longtab environment will preserve the table
-numbering and automatically places long tables after the appendices.
-They will be moved inside the appendices by the Publisher, if necessary.
-\end{itemize}
-
-%_____________________________________________________________
-%                                             Simple A&A Table
-%-------------------------------------------------------------
-\begin{table}[ht!]
-\caption{Simple A\&A Table}                 % title of Table
-\label{table:1}    % is used to refer this table in the text
-\centering                        % used for centering table
-\begin{tabular}{c c c c}      % centered columns (4 columns)
-\hline\hline               % inserts double horizontal lines
-HJD & $E$ & Method\#2 & Method\#3 \\         % table heading
-\hline                      % inserts single horizontal line
-   1 & 50 & $-837$ & 970 \\    % inserting body of the table
-   2 & 47 & 877    & 230 \\
-\hline                                  %inserts single line
-\end{tabular}
-\end{table}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                                                  Long tables
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%_____________________________________________________________
-%                     Long table using the longtab environment
-%-------------------------------------------------------------
-\longtab[1]{
-\begin{longtable}{lllrrr}
-\caption{A long table using the longtab environment}\\
-\label{longtable1}\\
-\hline\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endfirsthead
-\caption{continued.}\\
-\hline\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endhead
-\hline
-\endfoot
-%%
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86
-\footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-                  & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
-\end{longtable}
-}
-
-
-%_____________________________________________________________
-%       Long table in landscape using the longtab environment
-%-------------------------------------------------------------
-\longtab[2]{
-\begin{landscape}
-\begin{longtable}{lllrrr}
-\caption{A long landscape table using the longtab environment}\\
-\label{longtable2} \\
-\hline\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endfirsthead
-\caption{continued.}\\
-\hline\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endhead
-\hline
-\endfoot
-%%
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86
-\footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-         Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
-\end{longtable}
-\end{landscape}
-}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                                           End of long tables.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-%_____________________________________________________________
-%                                             Table with notes
-%-------------------------------------------------------------
-% Single note
-%-------------------------------------------------------------
-\begin{table}[ht!]
-\caption{\label{t7}Table with notes}
-\centering
-\begin{tabular}{lcc}
-\hline\hline
-Star&Spectral type&RA(J2000)\\
-\hline
-69           &B1\,V     &09 15 54.046\\
-LS~1267~(86) &O8\,V     &09 15 52.787\\
-24.6         &7.58      &1.37\\
-\hline
-MO 2-119     &B0.5\,V   &09 15 33.7\\
-LS~1269      &O8.5\,V   &09 15 56.60\\
-\hline
-\end{tabular}
-\tablefoot{The top panel shows likely members of Pismis~11. The bottom panel displays stars outside the clusters.}
-\end{table}
-
-%-------------------------------------------------------------
-% More notes
-%-------------------------------------------------------------
-\begin{table}[ht!]
-\caption{\label{t8}Table with multiple notes}
-\centering
-\begin{tabular}{lcc}
-\hline\hline
-Star&Spectral type&RA(J2000)\\
-\hline
-69           &B1\,V     &09 15 54.046\\
-LS~1267~(86) &O8\,V     &11.07\tablefootmark{a}\\
-24.6         &7.58\tablefootmark{1}&1.37\tablefootmark{a}\\
-\hline
-MO 2-119     &B0.5\,V   &11.74\tablefootmark{c}\\
-LS~1269      &O8.5\,V   &10.85\tablefootmark{d}\\
-\hline
-\end{tabular}
-\tablefoot{The top panel shows likely members of Pismis~11. The bottom panel displays stars outside the clusters.\\
-\tablefoottext{a}{Photometry for MF13, LS~1267 and HD~80077 from
-Dupont et al.}
-\tablefoottext{b}{Photometry for LS~1262, LS~1269 from
-Durand et al.}
-\tablefoottext{c}{Photometry for MO2-119 from
-Mathieu et al.}
-}
-\end{table}
-
-
-%____________________________________________________________
-%                                       Table with references
-%-------------------------------------------------------------
-
-\begin{table}[ht]
- \caption[]{\label{nearbylistaa2}Table with references}
-\begin{tabular}{lccc}
- \hline \hline
- SN name&Epoch&Bands\\
- &
-  (with respect to $B$ maximum) &
- &
- \\ \hline
-1981B   & 0 & {\it UBV}\\
-1990N   & 2, 7 & {\it UBVRI}\\
-1991M   & 3 & {\it VRI}\\
-\hline
-\noalign{\smallskip}
-\multicolumn{4}{c}{ SNe 91bg-like} \\
-\noalign{\smallskip}
-\hline
-1991bg   & 1, 2 & {\it BVRI}\\
-1999by   & $-$5, $-$4, $-$3, 3, 4, 5 & {\it UBVRI}\\
-\hline
-\noalign{\smallskip}
-\multicolumn{4}{c}{ SNe 91T-like} \\
-\noalign{\smallskip}
-\hline
-1991T   & $-$3, 0 & {\it UBVRI}\\
-2000cx  & $-$3, $-$2, 0, 1, 5 & {\it UBVRI}\\ %
-\hline
-\end{tabular}
-\tablebib{(1)~\citet{zheng};
-(2) \citet{mizuno}; (3) \citet{balluch}; (4) \citet{cox};
-(5) \citet{cox69}; (6) \citet{tscharnuter}; (7) \citet{terlevich};
-(8) \citet{yorke80a}.
-}
-\end{table}
-
-\newpage 
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Conclusions}
-Lorem ipsum dolor sit amet,
-consectetuer adipiscing elit. In hac habitasse platea dictumst. In-
-teger tempus convallis augue. Etiam facilisis.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{acknowledgements}
-      Part of this work was supported by \emph{ESO}, project
-      number Ts~17/2--1.
-\end{acknowledgements}
-
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% WARNING
-% Please note that we have included the references below in
-% order to compile the document, but we ask you to:
-%
-% - use BibTeX with the regular commands:
-%   \bibliographystyle{aa} % style aa.bst
-%   \bibliography{Yourfile} % your references Yourfile.bib
-% - join the .bib files when you upload your source files
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Example below of non-structurated natbib references  
-% To use the v8.3 macros with this form of composition of bibliography,
-% the option "bibyear" should be added to the command line
-% "\documentclass[bibyear]{aa}".
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% \begin{thebibliography}{}
-
-%   \bibitem[1966]{baker} Baker, N. 1966,
-%       in Stellar Evolution,
-%       ed.\ R. F. Stein,\& A. G. W. Cameron
-%       (Plenum, New York) 333
-
-%    \bibitem[1988]{balluch} Balluch, M. 1988,
-%       A\&A, 200, 58
-
-%    \bibitem[1980]{cox} Cox, J. P. 1980,
-%       Theory of Stellar Pulsation
-%       (Princeton University Press, Princeton) 165
-
-%    \bibitem[1969]{cox69} Cox, A. N.,\& Stewart, J. N. 1969,
-%       Academia Nauk, Scientific Information 15, 1
-
-%    \bibitem[1980]{mizuno} Mizuno H. 1980,
-%       Prog. Theor. Phys., 64, 544
+% %    \bibitem[1980]{mizuno} Mizuno H. 1980,
+% %       Prog. Theor. Phys., 64, 544
    
-%    \bibitem[1987]{tscharnuter} Tscharnuter W. M. 1987,
-%       A\&A, 188, 55
+% %    \bibitem[1987]{tscharnuter} Tscharnuter W. M. 1987,
+% %       A\&A, 188, 55
   
-%    \bibitem[1992]{terlevich} Terlevich, R. 1992, in ASP Conf. Ser. 31,
-%       Relationships between Active Galactic Nuclei and Starburst Galaxies,
-%       ed. A. V. Filippenko, 13
+% %    \bibitem[1992]{terlevich} Terlevich, R. 1992, in ASP Conf. Ser. 31,
+% %       Relationships between Active Galactic Nuclei and Starburst Galaxies,
+% %       ed. A. V. Filippenko, 13
 
-%    \bibitem[1980a]{yorke80a} Yorke, H. W. 1980a,
-%       A\&A, 86, 286
+% %    \bibitem[1980a]{yorke80a} Yorke, H. W. 1980a,
+% %       A\&A, 86, 286
 
-%    \bibitem[1997]{zheng} Zheng, W., Davidsen, A. F., Tytler, D. \& Kriss, G. A.
-%       1997, preprint
-% \end{thebibliography}
+% %    \bibitem[1997]{zheng} Zheng, W., Davidsen, A. F., Tytler, D. \& Kriss, G. A.
+% %       1997, preprint
+% % \end{thebibliography}
 
 
 \bibliographystyle{aa}
 \bibliography{Solar_Overview}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Appendices must be placed after   \end{thebibliography}
-% They will be placed automatically on a new page.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{appendix}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% In the PDF output, floats should be placed
-% under their own appendix, not before the title, nor after the
-% title of the next appendix.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Appendices must be placed after   \end{thebibliography}
+% % They will be placed automatically on a new page.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{appendix}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % In the PDF output, floats should be placed
+% % under their own appendix, not before the title, nor after the
+% % title of the next appendix.
 
-% In short appendices, onecolumn floats (\figure*
-% or \table*) will generate a blank page.
-% To prevent this behaviour, a few examples are provided here. 
+% % In short appendices, onecolumn floats (\figure*
+% % or \table*) will generate a blank page.
+% % To prevent this behaviour, a few examples are provided here. 
+
+% % In case you have a lot of floating objects for little text and the 
+% % LaTeX engine moves the floats away from their context, the command
+% % \FloatBarrier of the “placeins” package will empty the
+% % float buffer and place all stored floats in the continuity.
+
+% % If you still encounter problems with wide floats placement,
+% % just use the onecolumn environment throughout the appendices.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% %____________________________________________________________
+% %       Wide floats at the start of an appendix: first method
+% %-------------------------------------------------------------
+% % To prevent a blank page after the start of an appendix:
+% % - Switch to one \onecolumn first
+% % - Declare the section title
+% % - Declare the onecolumn float with the parameter [ht!]
+% % - Revert to \twocolumn at the end of the section
+% \onecolumn
+% \section{Wide tables and figures after an appendix title: recommended method}
+% %
+
+% In the PDF output, \underline{floats should be placed
+% under their own appendix}, not before the title, nor after the
+% title of the next appendix. In short appendices, one-column floats
+% \{figure*\} or \{table*\} will generate
+% a blank page. To prevent this behaviour, we recommend to switch
+% to \textbackslash onecolumn and set the [ht!] parameter 
+% in your floats: please check the \LaTeX code of this appendix.\\
 
 % In case you have a lot of floating objects for little text and the 
-% LaTeX engine moves the floats away from their context, the command
-% \FloatBarrier of the “placeins” package will empty the
-% float buffer and place all stored floats in the continuity.
-
-% If you still encounter problems with wide floats placement,
-% just use the onecolumn environment throughout the appendices.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \LaTeX engine moves the floats away from their context, the command
+% \textbackslash FloatBarrier of the “placeins” package will empty the
+% float buffer and place all stored floats in the continuity. If you still encounter problems with wide floats placement, just use the \textbackslash onecolumn
+% environment throughout the appendices.
 
 
-%____________________________________________________________
-%       Wide floats at the start of an appendix: first method
-%-------------------------------------------------------------
-% To prevent a blank page after the start of an appendix:
-% - Switch to one \onecolumn first
-% - Declare the section title
-% - Declare the onecolumn float with the parameter [ht!]
-% - Revert to \twocolumn at the end of the section
-\onecolumn
-\section{Wide tables and figures after an appendix title: recommended method}
-%
-
-In the PDF output, \underline{floats should be placed
-under their own appendix}, not before the title, nor after the
-title of the next appendix. In short appendices, one-column floats
-\{figure*\} or \{table*\} will generate
-a blank page. To prevent this behaviour, we recommend to switch
-to \textbackslash onecolumn and set the [ht!] parameter 
-in your floats: please check the \LaTeX code of this appendix.\\
-
-In case you have a lot of floating objects for little text and the 
-\LaTeX engine moves the floats away from their context, the command
-\textbackslash FloatBarrier of the “placeins” package will empty the
-float buffer and place all stored floats in the continuity. If you still encounter problems with wide floats placement, just use the \textbackslash onecolumn
-environment throughout the appendices.
+% \begin{figure*}[ht!]
+%     \centering
+%      \resizebox{12cm}{12cm}
+%     {\includegraphics {figure.eps}}
+%      \caption{A one-column \{figure*\}[ht!] after a section title.
+%       If text follows like below, it is easier to finish the section in
+%       \textbackslash onecolumn. If needed, you may revert to \textbackslash
+%       twocolumn when reaching the next page.}
+%       \label{fig5ap}
+% \end{figure*}
 
 
-\begin{figure*}[ht!]
-    \centering
-     \resizebox{12cm}{12cm}
-    {\includegraphics {figure.eps}}
-     \caption{A one-column \{figure*\}[ht!] after a section title.
-      If text follows like below, it is easier to finish the section in
-      \textbackslash onecolumn. If needed, you may revert to \textbackslash
-      twocolumn when reaching the next page.}
-      \label{fig5ap}
-\end{figure*}
+% % If text follows like so 
+% % it is easier to finish the page in onecolumn and revert to
+% % twocolumn when starting the next page if needed.}
 
 
-% If text follows like so 
-% it is easier to finish the page in onecolumn and revert to
-% twocolumn when starting the next page if needed.}
+% \FloatBarrier %\usepackage{placeins}
+% \twocolumn
+% %____________________________________________________________
+% %       Wide floats at the start of an appendix: second method
+% %-------------------------------------------------------------
+% % To prevent a blank page, a second method is:
+% % - Declare the onecolumn float *
+% % - Declare the section under the float
+% % However, this method should be reserved to appendices
+% % containing only onecolumn tables or figures.
+% \begin{table*}[ht!]
+% \section{Wide tables and figures after an appendix title: alternate method}
+% %
+
+% To prevent a blank page, a second method is to insert
+% the appendix title \underline{after} declaring the onecolumn float.
+% \newline This method should be reserved to appendices
+% containing only one-column floats\{figure*\} or \{table*\}
+% and no text.
+
+% \caption {A one-column \{table*\} \newline}
+% \label{table:2} 
+% \centering
+% \begin{tabular}{crrlcl}
+% \hline\hline             
+% ISO-L1551 & $F_{6.7}$~[mJy] & $\alpha_{6.7-14.3}$
+% & YSO type$^{d}$ & Status & Comments\\
+% \hline
+%   \multicolumn{6}{c}{\it New YSO candidates}\\ % To combine 6 columns into a single one
+% \hline
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+% \hline
+%   \multicolumn{6}{c}{\it Previously known YSOs} \\
+% \hline
+%   61 & 0.89 $\pm$ 0.58 & 1.77 & Class I & \object{HH 30} & Circumstellar disk\\
+%   96 & 38.34 $\pm$ 0.71 & 37.5& Class II& MHO 5          & Spectral type\\
+% \hline
+% \end{tabular}
+% \end{table*}
 
 
-\FloatBarrier %\usepackage{placeins}
-\twocolumn
-%____________________________________________________________
-%       Wide floats at the start of an appendix: second method
-%-------------------------------------------------------------
-% To prevent a blank page, a second method is:
-% - Declare the onecolumn float *
-% - Declare the section under the float
-% However, this method should be reserved to appendices
-% containing only onecolumn tables or figures.
-\begin{table*}[ht!]
-\section{Wide tables and figures after an appendix title: alternate method}
-%
+% \FloatBarrier %\usepackage{placeins}
+% \twocolumn
+% %____________________________________________________________
+% % A long table in appendix
+% %------------------------------------------------------------
+% % This is the start of the page
+% \onecolumn
+% \section{Long tables in appendices}
+% For long tables (multipage) in appendices, we use the method described in appendix A.
+% For long landscape tables, please refer to Appendix E.
+% \begin{longtable}{lllrrr}
+% %
 
-To prevent a blank page, a second method is to insert
-the appendix title \underline{after} declaring the onecolumn float.
-\newline This method should be reserved to appendices
-containing only one-column floats\{figure*\} or \{table*\}
-and no text.
-
-\caption {A one-column \{table*\} \newline}
-\label{table:2} 
-\centering
-\begin{tabular}{crrlcl}
-\hline\hline             
-ISO-L1551 & $F_{6.7}$~[mJy] & $\alpha_{6.7-14.3}$
-& YSO type$^{d}$ & Status & Comments\\
-\hline
-  \multicolumn{6}{c}{\it New YSO candidates}\\ % To combine 6 columns into a single one
-\hline
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-\hline
-  \multicolumn{6}{c}{\it Previously known YSOs} \\
-\hline
-  61 & 0.89 $\pm$ 0.58 & 1.77 & Class I & \object{HH 30} & Circumstellar disk\\
-  96 & 38.34 $\pm$ 0.71 & 37.5& Class II& MHO 5          & Spectral type\\
-\hline
-\end{tabular}
-\end{table*}
-
-
-\FloatBarrier %\usepackage{placeins}
-\twocolumn
-%____________________________________________________________
-% A long table in appendix
-%------------------------------------------------------------
-% This is the start of the page
-\onecolumn
-\section{Long tables in appendices}
-For long tables (multipage) in appendices, we use the method described in appendix A.
-For long landscape tables, please refer to Appendix E.
-\begin{longtable}{lllrrr}
-%
-
-\caption{A long table}\\
-\label{ltapp} \\
-\hline\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endfirsthead
-\caption{continued.}\\
-\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endhead
-\hline
-\endfoot
-%%
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86
-\footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-                  & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
-\end{longtable}
+% \caption{A long table}\\
+% \label{ltapp} \\
+% \hline\hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endfirsthead
+% \caption{continued.}\\
+% \hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endhead
+% \hline
+% \endfoot
+% %%
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86
+% \footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+%                   & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\            & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
+% \end{longtable}
 
 
-\FloatBarrier %\usepackage{placeins}
-\twocolumn
-%_____________________________________________________________
-% A rotated single page table
-%-------------------------------------------------------------
-% This is the start of the page
-\begin{sidewaystable*}
-\section{Rotated single page tables}
-To prevent a blank page with \{sidewaystable*\}, we use the method
-described in appendix B: declare the table first, and the section second.
-%
+% \FloatBarrier %\usepackage{placeins}
+% \twocolumn
+% %_____________________________________________________________
+% % A rotated single page table
+% %-------------------------------------------------------------
+% % This is the start of the page
+% \begin{sidewaystable*}
+% \section{Rotated single page tables}
+% To prevent a blank page with \{sidewaystable*\}, we use the method
+% described in appendix B: declare the table first, and the section second.
+% %
 
-\caption{A rotated table with \{sidewaystable*\}}
-\label{table:4} 
-\centering
-\begin{tabular}{crrlcl}
-\hline        
-ISO-L1551 & $F_{6.7}$~[mJy] & $\alpha_{6.7-14.3}$ & YSO type$^{d}$ & Status & Comments \\
-\hline
-  \multicolumn{6}{c}{\it New YSO candidates}\\ % To combine 6 columns into a single one
-\hline
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-  1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
-  2 & 0.79:           & 0.97: & Class II ?     & New & \\
-  3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
-  5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
-\hline
-  \multicolumn{6}{c}{\it Previously known YSOs} \\
-\hline
-  61 & 0.89 $\pm$ 0.58 & 1.77 & Class I & \object{HH 30} & Circumstellar disk\\
-  96 & 38.34 $\pm$ 0.71 & 37.5& Class II& MHO 5          & Spectral type\\
-\hline
-\end{tabular}
-\end{sidewaystable*}
+% \caption{A rotated table with \{sidewaystable*\}}
+% \label{table:4} 
+% \centering
+% \begin{tabular}{crrlcl}
+% \hline        
+% ISO-L1551 & $F_{6.7}$~[mJy] & $\alpha_{6.7-14.3}$ & YSO type$^{d}$ & Status & Comments \\
+% \hline
+%   \multicolumn{6}{c}{\it New YSO candidates}\\ % To combine 6 columns into a single one
+% \hline
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+%   1 & 1.56 $\pm$ 0.47 & --    & Class II$^{c}$ & New & Mid\\
+%   2 & 0.79:           & 0.97: & Class II ?     & New & \\
+%   3 & 4.95 $\pm$ 0.68 & 3.18  & Class II / III & New & \\
+%   5 & 1.44 $\pm$ 0.33 & 1.88  & Class II       & New & \\
+% \hline
+%   \multicolumn{6}{c}{\it Previously known YSOs} \\
+% \hline
+%   61 & 0.89 $\pm$ 0.58 & 1.77 & Class I & \object{HH 30} & Circumstellar disk\\
+%   96 & 38.34 $\pm$ 0.71 & 37.5& Class II& MHO 5          & Spectral type\\
+% \hline
+% \end{tabular}
+% \end{sidewaystable*}
 
 
-\FloatBarrier %\usepackage{placeins}
-\twocolumn
-%_____________________________________________________________
-% A rotated long table in appendix
-%-------------------------------------------------------------
-% This is the start of the page
-\onecolumn
-\begin{landscape}
-\section{Rotated long tables in appendices}
-For rotated long tables in appendices, we use the method
-described in appendix A, combined with \{landscape\}.
-\begin{longtable}{lllrrr}
-%
+% \FloatBarrier %\usepackage{placeins}
+% \twocolumn
+% %_____________________________________________________________
+% % A rotated long table in appendix
+% %-------------------------------------------------------------
+% % This is the start of the page
+% \onecolumn
+% \begin{landscape}
+% \section{Rotated long tables in appendices}
+% For rotated long tables in appendices, we use the method
+% described in appendix A, combined with \{landscape\}.
+% \begin{longtable}{lllrrr}
+% %
 
-\caption{A long landscape table}\\
-\hline\hline
-\label{lsltapp} 
+% \caption{A long landscape table}\\
+% \hline\hline
+% \label{lsltapp} 
 
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endfirsthead
-\caption{continued.}\\
-\hline\hline
-Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
-\hline
-\endhead
-\hline
-\endfoot
-%%
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86
-\footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
-         & 5.92 & K0 V & 10.91& S & 0.058230\\
-         Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
-Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
-Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
-Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
-         &      &      &      & H & 0.008686\\
-Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
-\end{longtable}
-\end{landscape}
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endfirsthead
+% \caption{continued.}\\
+% \hline\hline
+% Catalogue& $M_{V}$ & Spectral & Distance & Mode & Count Rate \\
+% \hline
+% \endhead
+% \hline
+% \endfoot
+% %%
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86
+% \footnote{Source not included in the HRI catalog. See Sect.~5.4.2 for details.}
+%          & 5.92 & K0 V & 10.91& S & 0.058230\\
+%          Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\
+% Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   Gl 33    & 6.37 & K2 V & 7.46 & S & 0.043170\\
+% Gl 66AB  & 6.26 & K2 V & 8.15 & S & 0.260478\\
+% Gl 68    & 5.87 & K1 V & 7.47 & P & 0.026610\\
+%          &      &      &      & H & 0.008686\\
+% Gl 86    & 5.92 & K0 V & 10.91& S & 0.058230\\   
+% \end{longtable}
+% \end{landscape}
 
 
 \FloatBarrier %\usepackage{placeins}
 \clearpage
 
 
-\end{appendix}
+% \end{appendix}
 \end{document}
