@@ -34,6 +34,10 @@
   {\setsansfont{Liberation Sans}}
 \renewcommand*\andlastname{\unskip\ и }
 \renewcommand*\andtwoname{\unskip\ и }
+
+% math equations with numbering
+\usepackage{amsmath}
+\usepackage[version=4]{mhchem}
                                 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\usepackage[options]{hyperref}
@@ -110,6 +114,37 @@ explicit the general conclusions that can be drawn from the paper.}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Строеж на Слънцето}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% неща на Галя
+\begin{equation}
+   \frac{dP}{dr}=-\frac{Gm \ \rho}{r^2}
+   \label{eq:hydrostatic-equilibrium}
+\end{equation}
+% неща на Галя
+
+
+\begin{equation}
+   L(r)=\frac{16\pi ac r^2 T^3}{3\kappa \rho}\frac{dT}{dr}
+   \label{eq:luminosity-definition}
+\end{equation}
+От дефиницията на градиента:
+\begin{equation}
+   \nabla = \frac{d \ln T}{d \ln P}=\frac{P}{T}\frac{dT}{dP}
+   \label{eq:gradient-definition}
+\end{equation}
+Преобразувайки и замествайки от \ref{eq:hydrostatic-equilibrium} получаваме частта от пълната светимоста, носена от радиацията:
+\begin{equation}
+   \begin{split}
+      &\frac{dT}{dr}=\Big(\frac{dT}{dP}\Big)\Big(\frac{dP}{dr}\Big)=\nabla\frac{T}{P}\frac{Gm\rho}{r^2} \\
+      \\
+      \Rightarrow \quad &L_\mathrm{rad}(r)=\nabla \frac{16\pi ac}{3}\frac{Gm(r)T^4}{\kappa P}
+   \end{split}
+\end{equation}
+Уравнението важи навсякъде в звездата, не само в радиационното ядро, тъй като дифузията на фотоните е локален процес,
+който зависи само от \(\nabla\). В случая, когато радиацията носи цялата светимост \(L(r)\), \(\nabla=\nabla_\mathrm{rad}\).
+Ако в този израз поставим адиабатния градиент \(\nabla_\mathrm{ad}\), \(L\) ще има смисъл на критичната стойност
+\(L_\mathrm{crit}\), при която преноса започва да се извършва изцяло по адиабатния градиент. Т.е в конвективна зона \(L > L_\mathrm{crit}\) и \(\nabla_\mathrm{rad} > \nabla_\mathrm{ad} \).
+% неща на Галя
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Слънчева активност}
