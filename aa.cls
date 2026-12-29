@@ -202,9 +202,8 @@
 \fi
 \RequirePackage{fancyhdr}
 \RequirePackage{cuted}
-\RequirePackage[tbtags,fleqn]{amsmath}
+\RequirePackage[tbtags]{amsmath}
 \RequirePackage{amssymb}
-\setlength{\mathindent}{\z@}
 \ifaa@letter
   \RequirePackage{xcolor}
 \fi
